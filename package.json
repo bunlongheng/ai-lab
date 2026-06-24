@@ -1,0 +1,29 @@
+{
+  "name": "ai-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first RAG second brain - key-free embeddings, SQLite vector store, Obsidian ingestion, exposed to Claude Code over MCP.",
+  "type": "module",
+  "bin": {
+    "ai-lab": "src/cli.ts"
+  },
+  "scripts": {
+    "ingest": "tsx src/cli.ts ingest",
+    "search": "tsx src/cli.ts search",
+    "ask": "tsx src/cli.ts ask",
+    "stats": "tsx src/cli.ts stats",
+    "mcp": "tsx src/mcp-server.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "better-sqlite3": "^12.8.0",
+    "glob": "^11.0.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.0"
+  }
+}
