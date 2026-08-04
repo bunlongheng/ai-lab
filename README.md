@@ -1,5 +1,7 @@
 # AI Lab - Local-First RAG Second Brain
 
+![CI](https://github.com/bunlongheng/ai-lab/actions/workflows/ci.yml/badge.svg)
+
 A retrieval-augmented knowledge base that runs entirely on your machine. It
 ingests markdown and an Obsidian vault, embeds every chunk locally with no API
 key, stores the vectors in SQLite, and answers semantic queries over hybrid
@@ -64,6 +66,41 @@ claude mcp add ai-lab -- npx tsx /absolute/path/to/ai-lab/src/mcp-server.ts
    vectors catch paraphrase - the blend beats either alone.
 5. **Assemble** - top chunks are packed into a token-budgeted context block ready
    to ground a prompt.
+
+## Testing
+
+```bash
+npm test    # node:test unit tests - pure functions only, no model download, CI gate
+npm run eval  # retrieval eval harness - downloads the MiniLM model, not part of the CI gate
+```
+
+## Retrieval quality
+
+`eval/` runs `search()` against a fixed 10-document corpus (`eval/corpus/`)
+covering 10 unrelated topics, against 12 natural-language queries
+(`eval/queries.json`), and reports recall@1, recall@5, and MRR
+(`eval/run.ts`). It ingests into a throwaway temp SQLite db, so it never
+touches `data/ai-lab.db`. Full per-query breakdown: `eval/results.md`.
+
+| Metric | Value |
+|---|---|
+| recall@1 | 100.0% |
+| recall@5 | 100.0% |
+| MRR | 1.000 |
+
+12/12 queries, including 2 paraphrase queries with no keyword overlap with
+their target doc. The corpus is small and deliberately made of maximally
+distinct topics (sourdough bread, TCP handshakes, Roman aqueducts, ...), so
+a perfect score here says the hybrid pipeline works end to end and catches
+regressions - it is not a claim about recall on a real, topically-overlapping
+personal knowledge base, where scores will be lower.
+
+## Architecture decisions
+
+- [0000 - ADR template](docs/adr/0000-adr-template.md)
+- [0001 - Brute-force cosine over SQLite, hybridized with FTS5](docs/adr/0001-brute-force-cosine-over-sqlite.md) -
+  why linear cosine scan + FTS5 instead of an ANN index, and what corpus
+  size would change that answer.
 
 ## Stack
 

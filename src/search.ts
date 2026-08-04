@@ -23,10 +23,15 @@ type ChunkRow = {
   source_path: string;
 };
 
+// Quote each term so FTS5 treats them as literals, OR-combined for recall.
+// Pure helper (no db access) so it can be unit tested without a model download.
+export function buildFtsMatchQuery(query: string): string {
+  return query.split(/\s+/).filter(Boolean).map((t) => `"${t.replace(/"/g, "")}"`).join(" OR ");
+}
+
 function ftsCandidateIds(query: string, limit: number): number[] {
   const db = getDb();
-  // Quote each term so FTS5 treats them as literals, OR-combined for recall.
-  const match = query.split(/\s+/).filter(Boolean).map((t) => `"${t.replace(/"/g, "")}"`).join(" OR ");
+  const match = buildFtsMatchQuery(query);
   if (!match) return [];
   try {
     const rows = db.prepare("SELECT rowid FROM chunks_fts WHERE chunks_fts MATCH ? LIMIT ?").all(match, limit) as { rowid: number }[];

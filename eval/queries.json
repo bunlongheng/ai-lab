@@ -1,0 +1,50 @@
+[
+  {
+    "query": "how do I start and feed a sourdough starter",
+    "relevant": ["sourdough-bread.md"]
+  },
+  {
+    "query": "what is the process plants use to convert sunlight into energy",
+    "relevant": ["photosynthesis.md"]
+  },
+  {
+    "query": "best chess opening moves against e4",
+    "relevant": ["chess-openings.md"]
+  },
+  {
+    "query": "how do container images differ from virtual machines",
+    "relevant": ["docker-containers.md"]
+  },
+  {
+    "query": "how to rewrite git commit history interactively",
+    "relevant": ["git-rebase.md"]
+  },
+  {
+    "query": "what grind size should I use for pour-over coffee",
+    "relevant": ["coffee-brewing.md"]
+  },
+  {
+    "query": "why do we need REM sleep",
+    "relevant": ["sleep-cycles.md"]
+  },
+  {
+    "query": "how did ancient Rome transport water into its cities",
+    "relevant": ["roman-aqueducts.md"]
+  },
+  {
+    "query": "why do electric car batteries lose capacity over time",
+    "relevant": ["ev-batteries.md"]
+  },
+  {
+    "query": "explain the three-way handshake used to open a TCP connection",
+    "relevant": ["tcp-handshake.md"]
+  },
+  {
+    "query": "how long should bread dough ferment before baking",
+    "relevant": ["sourdough-bread.md"]
+  },
+  {
+    "query": "what happens during the SYN ACK exchange when a connection opens",
+    "relevant": ["tcp-handshake.md"]
+  }
+]
