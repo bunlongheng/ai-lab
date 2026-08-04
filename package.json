@@ -12,7 +12,9 @@
     "search": "tsx src/cli.ts search",
     "ask": "tsx src/cli.ts ask",
     "stats": "tsx src/cli.ts stats",
-    "mcp": "tsx src/mcp-server.ts"
+    "mcp": "tsx src/mcp-server.ts",
+    "test": "tsx --test test/*.test.ts",
+    "eval": "tsx eval/run.ts"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.2.0",
